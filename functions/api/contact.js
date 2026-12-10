@@ -69,7 +69,6 @@ async function handle({ request, env }) {
   };
 
   let resp;
-  let fetchError = null;
   try {
     resp = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -80,14 +79,13 @@ async function handle({ request, env }) {
       },
       body: JSON.stringify(payload),
     });
-  } catch (err) {
-    fetchError = (err && err.message) ? err.message : String(err);
-    return json({ ok: false, error: 'Could not reach the email service. Please try again later.', debug: fetchError }, 502);
+  } catch {
+    return json({ ok: false, error: 'Could not reach the email service. Please try again later.' }, 502);
   }
 
   if (!resp.ok) {
-    // No exponemos el detalle de la API al cliente (solo el código de estado)
-    return json({ ok: false, error: 'The email could not be sent. Please try again later.', debug: 'brevo status ' + resp.status }, 502);
+    // No exponemos el detalle de la API al cliente
+    return json({ ok: false, error: 'The email could not be sent. Please try again later.' }, 502);
   }
 
   return json({ ok: true });

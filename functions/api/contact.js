@@ -7,7 +7,14 @@ const TO = 'info@mynomadlawyer.com';
 const FROM = { name: 'My Nomad Lawyer Website', email: 'info@mynomadlawyer.com' };
 
 export async function onRequestPost(context) {
-  const { request, env } = context;
+  try {
+    return await handle(context);
+  } catch (err) {
+    return json({ ok: false, error: 'Unhandled error in contact handler.', debug: (err && err.stack) ? err.stack : String(err) }, 500);
+  }
+}
+
+async function handle({ request, env }) {
 
   if (!env.BREVO_API_KEY) {
     return json({ ok: false, error: 'Email service is not configured.' }, 500);

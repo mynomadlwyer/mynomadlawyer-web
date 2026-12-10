@@ -71,7 +71,7 @@ async function handle({ request, env }) {
   let resp;
   let fetchError = null;
   try {
-    resp = await fetch('https://api.brevo.com/api/v3/smtp/email', {
+    resp = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
         'api-key': env.BREVO_API_KEY,

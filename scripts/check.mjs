@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {build} from './build.mjs';
 
 const root=path.resolve(import.meta.dirname,'../dist');
-const routes=await build();
+const {routes}=await build();
 const failures=[];let references=0;
 async function exists(file){try{return await fs.stat(file);}catch{return null;}}
 async function reference(value,from,{asset=false}={}){
@@ -23,7 +23,7 @@ async function reference(value,from,{asset=false}={}){
 }
 async function walk(dir){const entries=await fs.readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(path.join(dir,e.name)):path.join(dir,e.name)))).flat();}
 const files=await walk(root);
-assert.equal(routes.length,10,'Expected all ten audited routes');
+assert.equal(routes.length,16,'Expected all sixteen audited routes');
 for(const file of files){
  const rel='/'+path.relative(root,file).replaceAll('\\','/');
  const ext=path.extname(file);
